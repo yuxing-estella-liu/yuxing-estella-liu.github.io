@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yuxing (Estella) Liu</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Yuxing (Estella) Liu: material programming, 4D printing, ML-driven inverse design and closed-loop robotic fabrication. ITECH, University of Stuttgart / ICD / IntCDC.">
+<meta name="description" content="Yuxing (Estella) Liu: experimental material learning, material-informed inverse design and intelligent physical systems. Programmable materials, 4D printing and robotic fabrication. ITECH, University of Stuttgart / ICD / IntCDC.">
 <link rel="canonical" href="https://yuxing-estella-liu.github.io/">
 <script type="application/ld+json">
 {
@@ -15,7 +15,7 @@
   "alternateName": ["Yuxing Liu", "Estella Liu", "Estella Yuxing Liu"],
   "url": "https://yuxing-estella-liu.github.io/",
   "jobTitle": "M.Sc. student and graduate research assistant",
-  "description": "Researcher in material programming, 4D printing, inverse design and sensor-guided robotic fabrication.",
+  "description": "Researcher in experimental material learning, material-informed inverse design and intelligent physical systems.",
   "affiliation": [
     { "@type": "CollegeOrUniversity", "name": "University of Stuttgart", "url": "https://www.uni-stuttgart.de/" },
     { "@type": "ResearchOrganization", "name": "Institute for Computational Design and Construction (ICD)" },
@@ -26,7 +26,7 @@
     { "@type": "CollegeOrUniversity", "name": "University of Pennsylvania" },
     { "@type": "CollegeOrUniversity", "name": "Suzhou University of Science and Technology" }
   ],
-  "knowsAbout": ["material programming", "4D printing", "hygromorphic materials", "inverse design", "robotic fabrication", "computational design", "surrogate modelling"],
+  "knowsAbout": ["material programming", "4D printing", "hygromorphic materials", "material-informed inverse design", "physical experimentation", "surrogate modelling", "robotic fabrication", "material knowledge graphs"],
   "identifier": { "@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0005-6191-6623" },
   "sameAs": [
     "https://orcid.org/0009-0005-6191-6623",
@@ -63,6 +63,7 @@
   --term-fg: #e7e5ea;
   --term-dim: #9c98a3;
   --term-acc: #ff8fb8;
+  --c-d1: #d6336c; --c-d2: #1f6f8b; --c-m: #2e7d4f; --c-wip: #8a5a00;
   --term-rule: #34323a;
 }
 @media (prefers-color-scheme: dark) {
@@ -70,12 +71,14 @@
     --bg: #1c1c1d; --fg: #e6e6e8; --muted: #a2a3a8; --accent: #ff7aa8; --rule: #38383c; --soft: #252528;
     --badge-acadia: #b03463; --badge-cdrf: #1d6680; --badge-caadria: #2a6c46; --badge-iass: #80570a; --badge-other: #55595f;
     --nav-bg: rgba(28,28,29,.88); color-scheme: dark; --circle: #3a383d; --circle-alt: #ffc2d6;
+    --c-d1: #ff7aa8; --c-d2: #6cc3e0; --c-m: #7fd39f; --c-wip: #e0b25c;
   }
 }
 :root[data-theme="dark"] {
   --bg: #1c1c1d; --fg: #e6e6e8; --muted: #a2a3a8; --accent: #ff7aa8; --rule: #38383c; --soft: #252528;
   --badge-acadia: #b03463; --badge-cdrf: #1d6680; --badge-caadria: #2a6c46; --badge-iass: #80570a; --badge-other: #55595f;
   --nav-bg: rgba(28,28,29,.88); color-scheme: dark; --circle: #3a383d; --circle-alt: #ffc2d6;
+  --c-d1: #ff7aa8; --c-d2: #6cc3e0; --c-m: #7fd39f; --c-wip: #e0b25c;
 }
 
 * { box-sizing: border-box; }
@@ -465,6 +468,79 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
   .news th { width: auto; padding-right: 12px; }
   .nav ul { gap: 2px 14px; }
 }
+
+/* ---------- research identity: headline, quick links, trajectory, framework ---------- */
+.headline { font-size: 1.3rem; font-weight: 300; margin: -6px 0 4px; letter-spacing: .005em; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 16px; }
+.quick a { border: 1px solid var(--rule); border-radius: 999px; padding: 6px 13px; font-size: .86rem; color: var(--fg); }
+.quick a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.featured { margin-top: 6px; }
+.traj { list-style: none; padding: 0; margin: 12px 0 0 6px; max-width: 760px; border-left: 2px solid var(--rule); }
+.traj li { position: relative; padding: 0 0 16px 20px; display: grid; gap: 2px; }
+.traj li::before { content: ""; position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.traj li.next::before { background: var(--accent); }
+.traj li.next { padding-bottom: 0; }
+.traj b { font-weight: 500; }
+.traj span { font-size: .9rem; color: var(--muted); }
+.traj em { font-style: normal; font-size: .8rem; color: var(--muted); }
+.st { font: 500 .64rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .05em; border: 1px solid currentColor; border-radius: 3px; padding: 3px 6px; vertical-align: 2px; white-space: nowrap; margin: 0 2px; }
+.st-done { color: var(--c-m); } .st-wip { color: var(--c-wip); } .st-prop { color: var(--c-d2); } .st-vis { color: var(--muted); }
+.status-key { font-size: .85rem; color: var(--muted); max-width: 760px; line-height: 2; margin: 0 0 4px; }
+.gaps b { font-size: .95rem; line-height: 1.45; }
+.evidence { font-size: .86rem; color: var(--muted); max-width: 72ch; margin: 2px 0 10px; line-height: 1.9; }
+.rule-box { max-width: 760px; border-left: 2px solid var(--fg); padding: 4px 0 4px 14px; margin: 4px 0 14px; font-size: .93rem; }
+.rule-box b { font-weight: 500; }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 760px; margin: 2px 0 14px; }
+.two-col > div { border: 1px solid var(--rule); border-radius: 4px; padding: 12px 14px; background: var(--bg); }
+.two-col b { font-weight: 500; display: block; margin-bottom: 4px; }
+.two-col ul { margin: 0; padding-left: 1.1rem; font-size: .9rem; color: var(--muted); }
+@media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+.domains { list-style: none; padding: 0; margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 6px; max-width: 760px; }
+.domains li { border: 1px solid var(--rule); border-radius: 999px; padding: 5px 11px; font-size: .84rem; }
+.fw { max-width: 780px; margin: 10px 0 26px; }
+.fw-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .78rem; color: var(--muted); margin-bottom: 10px; }
+.fw-key .k::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+.fw .d1 { --c: var(--c-d1); } .fw .d2 { --c: var(--c-d2); } .fw .m { --c: var(--c-m); }
+.fw-band { border: 1px dashed var(--muted); border-radius: 4px; padding: 7px 12px; margin: 0 0 12px 40px; text-align: center; font: .72rem/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--soft); }
+.fw-cross { margin: 12px 0 0 40px; text-transform: none; letter-spacing: 0; font: .84rem/1.5 var(--font-body); }
+.fw-cross b { font-weight: 500; color: var(--fg); }
+.fw-grid { display: grid; grid-template-columns: 28px minmax(0, 1fr) 190px; column-gap: 12px; }
+.fw-step { grid-column: 2; border: 1px solid var(--rule); border-left: 3px solid var(--c); border-radius: 4px; background: var(--bg); padding: 8px 12px; display: grid; gap: 1px; }
+.fw-step i { font: .7rem var(--font-mono); font-style: normal; color: var(--c); }
+.fw-step b { font-weight: 500; font-size: .94rem; line-height: 1.35; }
+.fw-step span { font-size: .83rem; color: var(--muted); }
+.fw-arr { grid-column: 2; text-align: center; color: var(--muted); line-height: 1; padding: 3px 0; font-size: .85rem; }
+.fw-rail { grid-column: 1; grid-row: 3 / 14; position: relative; border: 1.5px dashed var(--c-d1); border-right: 0; border-radius: 10px 0 0 10px; margin-block: 20px; }
+.fw-rail::before { content: ""; position: absolute; right: -6px; top: -6px; border: 5px solid transparent; border-left: 7px solid var(--c-d1); }
+.fw-rail span { position: absolute; top: 50%; left: 50%; writing-mode: vertical-rl; transform: translate(-50%, -50%) rotate(180deg); white-space: nowrap; font: .66rem var(--font-mono); color: var(--c-d1); background: var(--bg); padding-block: 6px; }
+.fw-req { grid-column: 3; grid-row: 7; align-self: center; position: relative; border: 1px solid var(--fg); border-radius: 4px; padding: 8px 10px; font-size: .8rem; display: grid; gap: 1px; background: var(--bg); }
+.fw-req::before { content: "←"; position: absolute; left: -15px; top: 50%; transform: translateY(-50%); color: var(--fg); }
+.fw-req b { font-weight: 500; }
+.fw-req span { color: var(--muted); }
+.fw-req em { font: .64rem var(--font-mono); font-style: normal; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+.fw-in { display: none; font-style: normal; font-size: .78rem; color: var(--fg); margin-top: 2px; }
+.fw figcaption { text-align: left; font-size: .82rem; color: var(--muted); margin: 10px 0 0 40px; max-width: 72ch; }
+@media (max-width: 640px) {
+  .fw-grid { grid-template-columns: 14px minmax(0, 1fr); column-gap: 8px; }
+  .fw-req { display: none; } .fw-in { display: block; } .fw-rail span { display: none; }
+  .fw-band, .fw-cross, .fw figcaption { margin-left: 0; }
+}
+/* project pages: question / contribution / result / limits */
+.glance { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 7px 18px; max-width: 760px; border: 1px solid var(--rule); border-radius: 4px; background: var(--soft); padding: 14px 16px; margin: 0 0 22px; font-size: .92rem; }
+.glance dt { font: .7rem var(--font-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--accent); padding-top: 3px; }
+.glance dd { margin: 0; min-width: 0; }
+@media (max-width: 560px) { .glance { grid-template-columns: 1fr; gap: 2px; } .glance dd { margin-bottom: 8px; } }
+.card .tags, .ra-entry .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.card .tags span, .ra-entry .tags span { font-size: .7rem; border: 1px solid var(--rule); border-radius: 999px; padding: 2px 8px; color: var(--muted); }
+.ra-entry { max-width: 760px; margin: 0 0 22px; }
+.ra-entry[hidden] { display: none; }
+.ra-entry h3 { font-size: 1.02rem; font-weight: 500; margin: 0 0 2px; }
+.ra-entry .ra-date { font: .74rem var(--font-mono); color: var(--muted); margin-left: 6px; font-weight: 400; }
+.ra-entry .where { margin: 0 0 8px; font-size: .88rem; color: var(--muted); }
+.ra-entry .glance { margin-bottom: 8px; }
+.status-table { border-collapse: collapse; font-size: .88rem; margin: 4px 0 14px; max-width: 760px; width: 100%; }
+.status-table th, .status-table td { text-align: left; vertical-align: top; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rule); }
+.status-table th { font-weight: 500; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -475,9 +551,10 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
     <a class="brand" href="#about" aria-label="Yuxing Liu, home"><span class="brand-name is-bold" aria-hidden="true"><span class="brand-text">Yuxing Liu</span></span></a>
     <ul>
       <li><a href="#about">about</a></li>
-      <li><a href="#publications">publications</a></li>
+      <li><a href="#research">research</a></li>
       <li><a href="#projects">projects</a></li>
-      <li><a href="#tool">tool</a></li>
+      <li><a href="#publications">publications</a></li>
+      <li><a href="#tool">tools</a></li>
       <li><a href="#cv">cv</a></li>
       <li><a href="#teaching">teaching</a></li>
       <li><button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.4 5.4 0 0 1-9.54-4.64A5.4 5.4 0 0 1 13.36 3.1C12.92 3.04 12.46 3 12 3z"/></svg></button></li>
@@ -503,7 +580,8 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
 <!-- ============ ABOUT ============ -->
 <section data-view="about" class="on" aria-label="About">
   <h1 class="post-title"><b>Yuxing</b> (Estella) Liu</h1>
-  <p class="post-desc">Material programming · 4D printing · material-informed inverse design · AI-assisted material experimentation · robotic fabrication</p>
+  <p class="headline">Learning from materials. Designing physical behaviour.</p>
+  <p class="post-desc">Experimental material learning · Material-informed inverse design · Intelligent physical systems</p>
 
   <div class="about-grid">
     <div class="profile">
@@ -548,16 +626,124 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
     </div>
 
     <div class="lead">
-      <p>My research starts from one question: how can computational and robotic systems learn to <strong>understand and use physical materials</strong>, rather than only execute predefined fabrication instructions? I work on <strong>programming material behaviour</strong> and on translating a desired physical function into a material configuration that can actually be made.</p>
-      <p>My current work uses 4D-printed wood–PLA composites that bend when humidity changes. In <a href="#gradient-matter"><em>Gradient Matter</em></a> (ACADIA 2026, with Dr. Yerong Huang and Prof. Achim Menges), I built an inverse-design solver that turns a target shape into a printable <strong>gradient-porosity</strong> configuration, combining experiments on 54 specimens across 18 configurations with Timoshenko-based modelling, surrogate models and multi-objective optimisation. One validation series stayed within 0.1°–2.8° of the target; another gradient topology missed by more than 30°. That gap is what I want to study next: how material knowledge can be acquired efficiently, reused across material systems, and refined through physical feedback. I am now packaging the workflow as <a href="#tool"><em>DeformMatter</em></a>, a Grasshopper plug-in.</p>
-      <p>I am an M.Sc. student in <a href="https://www.itech.uni-stuttgart.de/" target="_blank" rel="noopener">ITECH</a> at the University of Stuttgart and a graduate research assistant at the Institute for Computational Design and Construction (ICD) and the Cluster of Excellence IntCDC: bio-based material preparation, experimental data collection and 4D-printing calibration in <em>ArchiBioFoam</em> (Horizon Europe EIC Pathfinder); material ontologies, knowledge graphs and bidirectional data exchange between material databases and design tools in <em>RAW</em> (Horizon Europe, with Prof. Thomas Wortmann); and robotic programming and hardware customisation in IntCDC's Large-Scale Construction Robotics Laboratory (LCRL). Before that I spent a year in doctoral research on 4D-printed hygromorphic bilayers at the Bartlett, UCL, with Prof. Marjan Colletti and Dr. Kostas Grigoriadis, which led to first-author papers at CAADRIA 2025 and CDRF 2025. I studied at the University of Pennsylvania (MSD-AAD, GPA 3.84) and Suzhou University of Science and Technology (B.Arch, ranked 1st in cohort).</p>
-      <p>For a PhD I want to pursue two connected directions: <strong>AI-assisted material experimentation</strong>, where an evolving material library and active learning choose the most informative next experiment and keep failed results too, and <strong>material-informed inverse design</strong>, where experimentally calibrated models find material distributions and process parameters that meet functional goals, from responsive building components to compliant, material-driven robotic parts. Robots serve both as a platform for reproducible testing and as the place where predictions meet reality. Longer term, I hope to contribute to autonomous manufacturing systems that can characterise unfamiliar materials and make good use of local resources.</p>
+      <p>I study how experimental knowledge of materials can inform the computational design and physical realisation of functional systems. My work spans programmable materials, physical experiments, predictive modelling, inverse design and robotic fabrication. I am most interested in methods that learn from physical observations and that can be adapted, with as little new testing as possible, to material configurations they have not yet seen.</p>
+      <p>Most of my evidence so far comes from 4D-printed wood–PLA bilayers that bend as they dry. In <a href="#gradient-matter"><em>Gradient Matter</em></a> (ACADIA 2026, with Yerong Huang and Achim Menges), I combined 54 printed specimens (18 porosity-gradient configurations, three repeats each) with Timoshenko-based synthetic data, fitted response surfaces and multi-objective optimisation to turn a target shape into a printable porosity layout. Panels with radial gradients reached their targets within a few degrees. A panel with a linear gradient missed by more than 30°. That failure, and the effort needed to characterise a single material pair, led to the questions I now want to work on: how material knowledge can be gathered more efficiently, reused, and corrected through physical feedback.</p>
+      <p>I am an M.Sc. student in <a href="https://www.itech.uni-stuttgart.de/" target="_blank" rel="noopener">ITECH</a> at the University of Stuttgart and a graduate research assistant at ICD and the Cluster of Excellence IntCDC, in <a href="#ra">ArchiBioFoam</a>, <a href="#cv">RAW</a> and the <a href="#ra">Large-Scale Construction Robotics Laboratory</a>. Before that I spent a year in doctoral research on hygromorphic bilayers at the Bartlett, UCL, and trained in architecture at the University of Pennsylvania and Suzhou University of Science and Technology. Architecture remains part of my background and of several projects below, but it no longer sets the limits of the questions I want to work on.</p>
     </div>
   </div>
 
-  <div class="notice">I am applying to <strong>PhD programs for 2027</strong> in programmable materials, material-informed inverse design, robotics and digital fabrication. <a href="#research">Research direction ↓</a></div>
+  <nav class="quick" aria-label="On this site">
+    <a href="#research">research direction</a><a href="#selected">selected research</a><a href="#publications">publications</a><a href="#tool">research tools</a><a href="#cv">cv</a>
+  </nav>
 
-  <div class="facts-card" style="margin-top:28px" id="factCard" role="group" aria-roledescription="carousel" aria-label="Fun facts" tabindex="0">
+  <div class="notice">I am applying for <strong>PhD positions starting in 2027</strong> in programmable materials, material-informed inverse design, robotics and digital fabrication. <a href="#research">Research direction ↓</a></div>
+
+  <h2 class="sec" id="selected">selected research</h2>
+  <div class="grid featured">
+    <a class="card" href="#gradient-matter"><div class="ph"><img src="assets/img/gradient-matter.jpg" alt="" loading="lazy"></div><div class="card-body"><span class="meta">ACADIA 2026 · first author</span><h3>Gradient Matter</h3><p>Inverse design of 4D-printed hygromorphs from 54 specimens, including the gradient type the model could not predict.</p></div></a>
+    <a class="card" href="#tool"><div class="ph"><img src="assets/tool/deformmatter-icon.png" alt="" loading="lazy" class="fit" style="background:#ffffff"></div><div class="card-body"><span class="meta">research software · in progress</span><h3>DeformMatter</h3><p>Grasshopper plug-in that packages the Gradient Matter workflow, from measured data to G-code.</p></div></a>
+    <a class="card" href="#cure"><div class="ph"><img src="assets/img/cure-1.jpg" alt="" loading="lazy"></div><div class="card-body"><span class="meta">two-robot prototype · team of four</span><h3>C.U.R.E.</h3><p>UR10 and KUKA with sensor-triggered handover and resin bonding, and the problems that appeared on real hardware.</p></div></a>
+    <a class="card" href="#material-in-formation"><div class="ph"><img src="assets/media/abxm-twisting-top.jpg" alt="" loading="lazy" class="fit" style="background:#ffffff"></div><div class="card-body"><span class="meta">agent-based model · two-person project</span><h3>Material In-Formation</h3><p>Local moisture and grain rules reproduce published timber-bilayer curvature within 1.7–4.3%.</p></div></a>
+  </div>
+  <p class="fact-src"><a href="#projects">All projects, grouped by research question →</a></p>
+
+  <h2 class="sec" id="trajectory">how the questions developed</h2>
+  <p class="fact-src" style="max-width:68ch;margin-top:-4px">These projects were not planned as one programme. Read in hindsight, each one left a question that a later one picked up.</p>
+  <ol class="traj">
+    <li><b>Architectural design</b><span>Designing from requirements to built form; first courses in robotic fabrication and new materials.</span><em>B.Arch, Suzhou · MSD-AAD, UPenn</em></li>
+    <li><b>Responsive and programmable materials</b><span>Can porosity printed into a bilayer control how it bends with humidity?</span><em><a href="#porosity-bilayers">CAADRIA 2025</a></em></li>
+    <li><b>Experimental material characterisation</b><span>Systematic specimen series, and tools that take the manual work out of measuring them.</span><em><a href="#porosity-bilayers">bilayer experiments</a> · <a href="#tool">SMP Curvature Tool</a> · <a href="#ra">ArchiBioFoam</a></em></li>
+    <li><b>Predictive modelling and inverse design</b><span>From measured behaviour to a solver that proposes printable configurations, and the cases where it fails.</span><em><a href="#porosity-bilayers">CDRF 2025</a> · <a href="#gradient-matter">Gradient Matter</a> · <a href="#material-in-formation">Material In-Formation</a> · <a href="#growing-vase">Growing Vase</a></em></li>
+    <li><b>Material knowledge representation</b><span>How material information can be structured, queried and exchanged with design tools.</span><em><a href="#cv">RAW (research assistant, see CV)</a> · <a href="#tool">DeformMatter material library</a></em></li>
+    <li><b>Robotic and physical implementation</b><span>Real hardware: the sensing, calibration and synchronisation problems that simulation hides.</span><em><a href="#cure">C.U.R.E.</a> · <a href="#ra">LCRL</a> · <a href="#robotic-knot">Robotic Knots</a></em></li>
+    <li class="next"><b>Next: experimental material learning and functional physical design</b><span>Proposed doctoral research, set out below.</span></li>
+  </ol>
+
+  <h2 class="sec" id="research">research direction</h2>
+  <div class="rq-main"><span>central question</span><p>How can intelligent systems acquire knowledge of physical materials through experimentation, and use this knowledge to design and realise desired physical functionalities?</p></div>
+  <p class="status-key">Labels below: <span class="st st-done">demonstrated</span> published or completed work · <span class="st st-wip">in progress</span> ongoing work · <span class="st st-prop">proposed</span> doctoral research · <span class="st st-vis">vision</span> long-term motivation, not a PhD deliverable.</p>
+
+  <h3 class="sub" id="beyond-earth">A · Long-term vision: autonomous, resource-aware manufacturing <span class="st st-vis">vision</span></h3>
+  <div class="lead"><p>AI has made it much easier to process information and generate digital solutions. Physical production has changed less. It still depends on material knowledge that is often incomplete, on resources that may be limited, and on processes that do not behave as modelled. I am motivated by manufacturing systems that could characterise an unfamiliar material through experiments, relate its composition, processing and structure to its behaviour, design with it toward a stated function, build and test the result, and learn from the difference between prediction and measurement, without rebuilding the workflow each time. Such systems would matter for sustainable manufacturing on Earth and, much further out, for in-situ resource utilisation (ISRU) in space. A single PhD cannot build them. It can answer some of the scientific questions they depend on.</p></div>
+
+  <h3 class="sub">B · Current scientific questions <span class="st st-prop">open</span></h3>
+  <div class="gaps">
+    <div><i>Q1 · experimental efficiency</i><b>How can existing material knowledge and systematically selected experiments reduce the effort needed to characterise unfamiliar material configurations?</b><em>Arises from: characterising one wood–PLA system took 54 specimens before any design could start.</em></div>
+    <div><i>Q2 · design under uncertainty</i><b>How can experimentally informed material models support reliable inverse design when material information is limited or uncertain?</b><em>Arises from: radial gradients were predicted within a few degrees; a linear gradient missed by more than 30°.</em></div>
+    <div><i>Q3 · learning from observation</i><b>How can physical observations improve predictive models and the next experimental or manufacturing decision?</b><em>Arises from: in my work so far, fabrication validates a model at the end instead of improving the next prediction.</em></div>
+    <div><i>Q4 · transferability</i><b>Which parts of an experimental and computational method transfer across materials, scales and manufacturing conditions, and which need recalibration?</b><em>Arises from: the Gradient Matter equations hold only for the tested panel size, material pair and drying protocol.</em></div>
+  </div>
+
+  <h3 class="sub">Research framework <span class="st st-prop">proposed</span></h3>
+  <figure class="fw" aria-labelledby="fwCap">
+    <div class="fw-key">
+      <span class="k d1">direction 01 · AI-assisted material experimentation</span>
+      <span class="k d2">direction 02 · material-informed inverse design</span>
+      <span class="k m">supporting methodology · robotics, fabrication, sensing, feedback</span>
+    </div>
+    <div class="fw-band">long-term vision · autonomous, resource-aware manufacturing</div>
+    <div class="fw-grid">
+      <div class="fw-rail" aria-hidden="true"><span>feedback · updates library, models, next experiment or process</span></div>
+      <div class="fw-step d1" style="grid-row:1"><i>01</i><b>Existing material knowledge + new physical experiments</b><span>literature, databases, specifications, earlier observations · designed experiments</span></div>
+      <div class="fw-arr" style="grid-row:2" aria-hidden="true">↓</div>
+      <div class="fw-step d1" style="grid-row:3"><i>02</i><b>Evolving, experiment-driven material library</b><span>measured behaviour with its conditions, uncertainty, provenance and failed results</span></div>
+      <div class="fw-arr" style="grid-row:4" aria-hidden="true">↓</div>
+      <div class="fw-step d2" style="grid-row:5"><i>03</i><b>Material-informed predictive modelling</b><span>physics-based and surrogate models calibrated on the library</span></div>
+      <div class="fw-arr" style="grid-row:6" aria-hidden="true">↓</div>
+      <div class="fw-step d2" style="grid-row:7"><i>04</i><b>Inverse design based on human-defined requirements</b><span>optimisation over material, structure and process variables</span><em class="fw-in">← geometric and functional requirements enter here and stay fixed</em></div>
+      <div class="fw-req" style="grid-row:7"><b>human-defined requirements</b><span>geometric · mechanical · functional</span><em>fixed external objectives</em></div>
+      <div class="fw-arr" style="grid-row:8" aria-hidden="true">↓</div>
+      <div class="fw-step d2" style="grid-row:9"><i>05</i><b>Material configuration + internal structure + manufacturing parameters</b><span>composition, spatial distribution, morphology, process settings</span></div>
+      <div class="fw-arr" style="grid-row:10" aria-hidden="true">↓</div>
+      <div class="fw-step m" style="grid-row:11"><i>06</i><b>Physical fabrication and functional validation</b><span>digital or robotic fabrication, sensing, testing against the requirements</span></div>
+      <div class="fw-arr" style="grid-row:12" aria-hidden="true">↓</div>
+      <div class="fw-step m" style="grid-row:13"><i>07</i><b>Experimental observations and feedback</b><span>measured vs predicted; deviation traced to material, model or process</span></div>
+    </div>
+    <div class="fw-band fw-cross">cross-cutting objective · <b>transferability</b>: which parts of this loop carry over to a new material, scale or process?</div>
+    <figcaption id="fwCap">Proposed framework. Steps 01–02 belong to direction 01, steps 03–05 to direction 02, and steps 06–07 are the supporting methodology. The dashed line is feedback to the library, the models and the next experiment or process decision. Requirements enter at step 04 and are not changed by the feedback.</figcaption>
+  </figure>
+
+  <h3 class="sub">C · Direction 01: AI-assisted material experimentation <span class="st st-prop">proposed</span></h3>
+  <div class="lead"><p>An evolving, experiment-driven material library, built from two complementary streams of knowledge:</p></div>
+  <div class="two-col">
+    <div><b>Existing material knowledge</b><ul><li>scientific literature</li><li>material databases</li><li>available material specifications</li><li>previous experimental observations</li></ul></div>
+    <div><b>New experimental knowledge</b><ul><li>compositions and mixing ratios</li><li>spatial material distributions and internal structures</li><li>processing parameters and fabrication conditions</li><li>environmental conditions</li><li>measured properties and behaviour</li><li>uncertainties, failed results and model limits</li></ul></div>
+  </div>
+  <div class="lead"><p>Machine learning, active learning and computational models can help choose the most informative next experiment and avoid unnecessary ones. Ontologies and knowledge graphs can organise heterogeneous data, keep track of where each value came from, and make results comparable and reusable. Robots and sensors can support sample preparation, testing, measurement and data collection. The scientific contribution I am after is not the database or an automated platform as such. It is an understanding of how experimental knowledge can be gathered more efficiently, judged for reliability, and applied to configurations that were not tested.</p></div>
+  <p class="evidence"><span class="st st-done">so far</span> systematic specimen series (<a href="#porosity-bilayers">bilayers</a>, <a href="#gradient-matter">Gradient Matter</a>), automated curvature measurement (<a href="#tool">SMP Curvature Tool</a>), material ontologies and knowledge graphs (RAW research assistant role, <a href="#cv">CV</a>), bio-based material preparation and testing (<a href="#ra">ArchiBioFoam</a>).</p>
+
+  <h3 class="sub">D · Direction 02: material-informed inverse design <span class="st st-prop">proposed</span></h3>
+  <div class="lead"><p>Inverse design starts from predefined geometric, mechanical or functional requirements and searches for the material compositions and combinations, spatial distributions, internal structures and morphologies, fabrication methods and process parameters that meet them. Physics-based models, surrogate models, machine learning, numerical simulation and optimisation are candidate methods. I would choose among them by how much data exists and how reliable they prove, not by novelty.</p>
+  <p>Possible research objects include environmentally responsive materials, bio-based composites, functionally graded and architected materials, compliant mechanisms and multi-material robotic components. I would rather not commit to one material family in advance.</p></div>
+  <div class="rule-box"><b>The designer's objectives stay fixed.</b> Feedback may refine material configurations, internal design variables, models and fabrication parameters. It does not redefine the target. If a target cannot be met within the feasible material and process space, that limit is reported.</div>
+  <p class="evidence"><span class="st st-done">so far</span> porosity → bending inverse design for single-curvature panels (<a href="#gradient-matter">Gradient Matter</a>), simulation framework (<a href="#porosity-bilayers">CDRF 2025</a>), agent-based forward model (<a href="#material-in-formation">Material In-Formation</a>), surrogate-assisted optimisation (<a href="#growing-vase">Growing Vase</a>) · <span class="st st-wip">in progress</span> <a href="#tool">DeformMatter</a>.</p>
+
+  <h3 class="sub">E · Supporting methodology: physical experimentation, robotic fabrication and feedback</h3>
+  <div class="lead"><p>Robotics connects the two directions in two different roles:</p></div>
+  <div class="two-col">
+    <div><b>Robotics as a research instrument</b><ul><li>automated material preparation</li><li>physical experimentation and characterisation</li><li>sensor-based measurement</li><li>reproducible physical testing</li><li>adaptive manufacturing</li></ul></div>
+    <div><b>Robotics as a possible application</b><ul><li>programmable robotic materials</li><li>material-driven actuation</li><li>compliant mechanisms</li><li>multi-material robotic components</li><li>adaptive robotic morphologies</li><li>function embedded in materials and structures</li></ul></div>
+  </div>
+  <div class="lead"><p>In both roles, physical tests feed back into the material library, the predictive models, the inverse-design solutions and the next manufacturing decision. So far I have built sensor-triggered robotic prototypes, not an autonomous experimentation platform or a closed-loop manufacturing system. Building and evaluating such a loop is part of the proposed work.</p></div>
+  <p class="evidence"><span class="st st-done">so far</span> <a href="#cure">C.U.R.E.</a> (two-robot prototype with contact and distance sensing), robotic programming and hardware work in the <a href="#ra">LCRL</a>, motor-control prototypes in <a href="#robotic-knot">Robotic Knots</a>.</p>
+
+  <h3 class="sub">F · Cross-cutting objective: transferability and evaluation <span class="st st-prop">proposed</span></h3>
+  <div class="lead"><p>Transferability is a question about the whole method, not only about the machine-learning model. When the material, scale or process changes, which parts can be reused or adapted, and which must be recalibrated?</p></div>
+  <div class="two-col">
+    <div><b>What might transfer</b><ul><li>material data structures and knowledge representation</li><li>experimental protocols</li><li>experiment-selection strategies</li><li>predictive modelling methods</li><li>inverse-design workflows</li><li>physical feedback mechanisms</li><li>data exchange between computational and physical systems</li></ul></div>
+    <div><b>How it could be evaluated</b><ul><li>experiments needed to reach a set prediction accuracy</li><li>prediction error under untested conditions</li><li>geometric and functional design fidelity</li><li>mechanical or physical performance</li><li>manufacturing reliability</li><li>experimental reproducibility</li><li>generalisation across material configurations</li><li>recalibration effort for an unfamiliar material</li></ul></div>
+  </div>
+  <p class="fact-src" style="max-width:68ch">I do not expect universal transfer. A useful result is a clear account of what carried over, what did not, and how much new evidence was needed.</p>
+
+  <h3 class="sub">Possible application domains</h3>
+  <div class="lead"><p>The eventual demonstrator should follow from the scientific question, the available infrastructure and the collaborators, not the other way round. Open possibilities include:</p></div>
+  <ul class="domains">
+    <li>programmable and responsive material systems</li><li>soft robotics and material-driven robotic function</li><li>multi-material additive manufacturing</li><li>sustainable, resource-aware manufacturing</li><li>adaptive physical systems</li><li>architecture and construction</li><li>autonomous manufacturing</li><li>in-situ resource utilisation</li>
+  </ul>
+  <p class="fact-src" style="max-width:68ch">These are directions the methods could serve, not parallel PhD projects.</p>
+
+  <h2 class="sec">a little more</h2>
+  <div class="facts-card" id="factCard" role="group" aria-roledescription="carousel" aria-label="Fun facts" tabindex="0">
     <p class="fact-text" id="factText" aria-live="polite"></p>
     <div class="fact-bar">
       <div class="fact-dots" id="factDots" role="tablist" aria-label="Choose a fact"></div>
@@ -580,41 +766,6 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
       <button type="button">help</button><button type="button">research</button><button type="button">publications</button><button type="button">robots</button><button type="button">deformmatter</button><button type="button">contact</button>
     </div>
   </div>
-
-  <h2 class="sec" id="research">research direction: closed-loop material–structure–process co-optimisation</h2>
-  <div class="rq-main"><span>research question</span><p>How can an evolving material library, uncertainty-aware inverse design and sensor-guided fabrication be integrated into a closed-loop framework that jointly optimises material selection, structural design and manufacturing processes, while improving design fidelity through physical validation and feedback?</p></div>
-
-  <h3 class="sub">Gaps</h3>
-  <div class="gaps">
-    <div><i>gap 1</i><b>Fragmented material knowledge</b><span>Material knowledge sits in literature, databases and lab systems, and new experimental and fabrication results rarely flow back into a reusable, provenance-aware library that supports design.</span><em>Himanen et al. 2019 · Gupta et al. 2022 · MacLeod et al. 2020 · Szymanski et al. 2023</em></div>
-    <div><i>gap 2</i><b>Material, structure and fabrication optimised apart</b><span>Inverse design is usually tied to one material system or process. Jointly optimising discrete material choices, material distributions, geometry and process parameters under uncertain properties remains hard.</span><em>Bessa et al. 2019 · Gladman et al. 2016</em></div>
-    <div><i>gap 3</i><b>Fabrication feedback stops at the machine</b><span>In-situ sensing mostly catches defects or tunes process parameters. It rarely tells whether a deviation came from the material, the model or the process, or changes upstream design decisions.</span><em>Chen et al. 2024 · Choi et al. 2026</em></div>
-    <div><i>gap 4</i><b>Uncertain transfer across scales</b><span>Behaviour validated on lab specimens may not hold for larger components, where material variability, tolerances and boundary conditions add new uncertainty.</span><em>Keating et al. 2017 · Cheng et al. 2021</em></div>
-  </div>
-
-  <h3 class="sub">Proposed framework</h3>
-  <div class="lead"><p>An experimentally grounded loop. Machine learning comes in where it is the most efficient solution, for extracting material data, choosing the next experiment and replacing slow simulation, not as an end in itself. The first application is sustainable, robotically fabricated composite building components; architecture, engineering and construction is the focus, not the limit, of the method.</p></div>
-  <div class="loop" aria-label="Diagram of the proposed closed-loop framework">
-    <div class="rail rail-l" style="grid-row:1/6"><span>failure-informed feedback: new experiments or material re-selection</span></div>
-    <div class="pillar" data-p="1" style="grid-row:1"><b><i>01</i> Evolving material library <small>· gap 1</small></b><span>Literature, supplier data and lab records plus new formulation and testing, merged into a provenance-aware library with checked units and test conditions. Uncertainty-aware models pick the most informative next experiment. Failed formulations are kept too.</span><em>so far: <a href="#tool">SMP Curvature Tool</a> · <a href="#tool">DeformMatter</a> · ArchiBioFoam · RAW knowledge graph</em></div>
-    <div class="conn" style="grid-row:2"><span class="dn">↓</span><span class="up">↑ uncertainty triggers informative experiments</span></div>
-    <div class="pillar" data-p="2" style="grid-row:3"><b><i>02</i> Material-aware inverse design &amp; co-optimisation <small>· gap 2</small></b><span>Physics-constrained generative methods, uncertainty-aware surrogates and mixed discrete–continuous multi-objective optimisation choose material, spatial distribution, geometry and process parameters together, for fidelity, performance, material efficiency and feasibility.</span><em>so far: <a href="#gradient-matter">Gradient Matter</a> · <a href="#tool">DeformMatter</a> · <a href="#growing-vase">Growing Vase</a></em></div>
-    <div class="conn" style="grid-row:4"><span class="dn">↓</span><span class="up">↑ inverse-design revision</span></div>
-    <div class="pillar" data-p="3" style="grid-row:5"><b><i>03</i> Sensor-guided fabrication &amp; failure-informed re-optimisation <small>· gap 3</small></b><span>Real-time sensing, deviation detection and adaptive control during fabrication. Deviations are diagnosed as material, model or process problems and routed to the right fix: more experiments, re-selection, design revision or new process settings.</span><em>so far: <a href="#cure">C.U.R.E.</a> · <a href="#robotic-knot">Robotic Knots</a> · <a href="#plant">The Self-Pleasuring Plant</a></em></div>
-    <div class="conn" style="grid-row:6"><span class="dn">↓</span><span class="up">↑ deviation diagnosis</span></div>
-    <div class="pillar" data-p="4" style="grid-row:7"><b><i>04</i> AEC demonstration &amp; scale-aware validation <small>· gap 4</small></b><span>Staged validation from material specimens to small structural prototypes and a larger component-level demonstrator, testing whether predictions and optimised designs still hold as scale and manufacturing conditions change.</span><em>so far: specimen-level validation in <a href="#gradient-matter">Gradient Matter</a> and <a href="#material-in-formation">Material In-Formation</a></em></div>
-    <div class="rail rail-r" style="grid-row:3/8"><span>validation updates the library and the design models</span></div>
-  </div>
-
-  <h2 class="sec" id="beyond-earth">long-term horizon: material intelligence beyond Earth</h2>
-  <div class="lead"><p>Building on the Moon or Mars is the hardest test of the loop above. Every gap gets sharper there: material knowledge is thin, material, structure and process cannot be planned apart, nobody is on site to read a failure, and nothing can be tested at full scale before it is built. If the framework can work there, it will be far more robust here.</p></div>
-  <div class="horizon">
-    <div><i>01 · evolving material library</i><b>Learning local materials from few samples</b><span>Regolith-based and in-situ composites start almost uncharacterised. A provenance-aware library has to grow from a handful of tests, including the ones that fail.</span></div>
-    <div><i>02 · co-optimisation</i><b>Material, structure and process as one decision</b><span>With scarce material and limited machines, the mix, the geometry and the fabrication plan must be chosen together, under uncertain properties, temperature swings and vacuum.</span></div>
-    <div><i>03 · failure-informed feedback</i><b>Robots that diagnose their own deviations</b><span>With no operator on site, the system itself must tell a material problem from a model or process error and choose the fix: test again, re-select, redesign or adjust.</span></div>
-    <div><i>04 · scale-aware validation</i><b>From Earth samples to off-world components</b><span>Specimens and prototypes tested on Earth have to predict components built in another gravity and climate, so transfer across scales and conditions is the core question.</span></div>
-  </div>
-  <p class="fact-src" style="max-width:68ch">This is a direction I want to grow into during a PhD, not work I have done yet.</p>
 </section>
 
 <!-- ============ PUBLICATIONS ============ -->
@@ -642,17 +793,42 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
 <!-- ============ PROJECTS ============ -->
 <section data-view="projects" aria-label="Projects">
   <h1 class="post-title">projects</h1>
-  <p class="post-desc">Research and studio projects on material behaviour, learning-based design and robotic fabrication. Select a project for methods, team and figures.</p>
+  <p class="post-desc">Grouped by the questions they investigate. A project can sit in more than one group. Each project page states the question, my contribution, the results, and what did not work.</p>
   <div class="filters" role="group" aria-label="Filter projects">
     <button class="chip" type="button" data-filter="all" aria-pressed="true">all</button>
-    <button class="chip" type="button" data-filter="material" aria-pressed="false">material programming</button>
-    <button class="chip" type="button" data-filter="ml" aria-pressed="false">ML &amp; optimisation</button>
-    <button class="chip" type="button" data-filter="robotics" aria-pressed="false">robotic fabrication</button>
-    <button class="chip" type="button" data-filter="sim" aria-pressed="false">simulation &amp; ABM</button>
+    <button class="chip" type="button" data-filter="material" aria-pressed="false">material behaviour &amp; experimentation</button>
+    <button class="chip" type="button" data-filter="inverse" aria-pressed="false">predictive modelling &amp; inverse design</button>
+    <button class="chip" type="button" data-filter="knowledge" aria-pressed="false">material knowledge &amp; infrastructure</button>
+    <button class="chip" type="button" data-filter="robotics" aria-pressed="false">robotic systems &amp; physical implementation</button>
+    <button class="chip" type="button" data-filter="explore" aria-pressed="false">exploratory work</button>
   </div>
-  <div class="grid" id="projectGrid"><a class="card" href="#cure" data-tags="robotics"><div class="ph"><img src="assets/img/cure-1.jpg" alt="" loading="lazy"><video class="card-vid" src="assets/media/cure-final.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="card-body"><span class="meta">ITECH 2026 · KUKA + UR</span><h3>C.U.R.E.</h3><p>Two-robot cell with custom gripper and UV-resin extruder for operator-free bonding of metal tubes.</p></div></a><a class="card" href="#robotic-knot" data-tags="robotics"><div class="ph"><img src="assets/media/net-spool.jpg" alt="" loading="lazy"><video class="card-vid" src="assets/media/net-module.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="card-body"><span class="meta">ITECH studio · distributed robotics</span><h3>Robotic Knots</h3><p>Robots replace the knots of a net and pull or release rope to change its shape. Developed in the studio with Janet Echelman.</p></div></a><a class="card" href="#plant" data-tags="robotics"><div class="ph"><img src="assets/img/um-cover.jpg" alt="" loading="lazy"><video class="card-vid fit" src="assets/media/um-loop.mp4" muted loop playsinline preload="none" aria-hidden="true" style="background:#ffffff"></video></div><div class="card-body"><span class="meta">ITECH 2026 · CDDF</span><h3>The Self-Pleasuring Plant</h3><p>A useless machine: touch the plant and it reaches for itself with a motor, then tells you it is satisfied.</p></div></a><a class="card" href="#material-in-formation" data-tags="material sim"><div class="ph"><img src="assets/media/abxm-twisting-top.jpg" alt="" loading="lazy" class="fit" style="background:#ffffff"><video class="card-vid fit" src="assets/media/abxm-twisting-top.mp4" muted loop playsinline preload="none" aria-hidden="true" style="background:#ffffff"></video></div><div class="card-body"><span class="meta">ITECH 2026 · ABxM</span><h3>Material In-Formation</h3><p>Agent-based model that predicts curvature in self-shaping cross-laminated timber from local moisture and grain.</p></div></a><a class="card" href="#growing-vase" data-tags="ml"><div class="ph"><img src="assets/img/compex-vase.jpg" alt="" loading="lazy" class="fit" style="background:#c5c4c0"><video class="card-vid fit" src="assets/media/vase-sampling.mp4" muted loop playsinline preload="none" aria-hidden="true" style="background:#ffffff"></video></div><div class="card-body"><span class="meta">ITECH 2026 · CompEx</span><h3>Growing Vase</h3><p>A printable vase that fits its bouquet and does not tip, found with surrogate-assisted multi-objective optimisation.</p></div></a><a class="card" href="#halite" data-tags="sim"><div class="ph"><img src="assets/img/halite-render.jpg" alt="" loading="lazy"><video class="card-vid fit" src="assets/media/halite-growth.mp4" muted loop playsinline preload="none" aria-hidden="true" style="background:#ffffff"></video></div><div class="card-body"><span class="meta">ITECH 2025/26 · CDDT</span><h3>Halite Hopper Crystals</h3><p>A DLA-based growth system that simulates how hopper crystals self-organise.</p></div></a></div>
+  <div class="grid" id="projectGrid"><a class="card" href="#gradient-matter" data-tags="material inverse"><div class="ph"><img src="assets/img/gradient-matter.jpg" alt="" loading="lazy"><video class="card-vid" src="assets/media/pub-gm.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="card-body"><span class="meta">ACADIA 2026 · first author</span><h3>Gradient Matter</h3><p>Can a target shape be turned into a printable porosity layout? Inverse design from 54 specimens, and the gradient type the model could not predict.</p><div class="tags"><span>material behaviour &amp; experimentation</span><span>predictive modelling &amp; inverse design</span></div></div></a><a class="card" href="#porosity-bilayers" data-tags="material inverse"><div class="ph"><img src="assets/img/caadria-envelope.jpg" alt="" loading="lazy"><video class="card-vid" src="assets/media/bilayer-bending.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="card-body"><span class="meta">UCL 2024–25 · CAADRIA, CDRF 2025</span><h3>Porosity-Programmed Bilayers</h3><p>What does porosity in each layer of a printed bilayer control? Experiments first, then a Timoshenko-based simulation framework.</p><div class="tags"><span>material behaviour &amp; experimentation</span><span>predictive modelling &amp; inverse design</span></div></div></a><a class="card" href="#tool" data-tags="inverse knowledge"><div class="ph"><img src="assets/tool/deformmatter-icon.png" alt="" loading="lazy" class="fit" style="background:#ffffff"></div><div class="card-body"><span class="meta">research software · in progress</span><h3>DeformMatter</h3><p>Grasshopper plug-in that packages the Gradient Matter workflow, from measured data to G-code. Not yet verified end to end.</p><div class="tags"><span>predictive modelling &amp; inverse design</span><span>material knowledge &amp; infrastructure</span></div></div></a><a class="card" href="#tool" data-tags="material knowledge"><div class="ph"><img src="assets/tool/smp-icon.jpg" alt="" loading="lazy"></div><div class="card-body"><span class="meta">Python tool · ITECH Material Programming</span><h3>SMP Curvature Tool</h3><p>Measures the curvature of shape-memory polymer specimens from paired photos, with an overlay for every result.</p><div class="tags"><span>material behaviour &amp; experimentation</span><span>material knowledge &amp; infrastructure</span></div></div></a><a class="card" href="#material-in-formation" data-tags="inverse material"><div class="ph"><img src="assets/media/abxm-twisting-top.jpg" alt="" loading="lazy" class="fit" style="background:#ffffff"><video class="card-vid fit" src="assets/media/abxm-twisting-top.mp4" muted loop playsinline preload="none" aria-hidden="true" style="background:#ffffff"></video></div><div class="card-body"><span class="meta">ITECH 2026 · ABxM</span><h3>Material In-Formation</h3><p>Can local moisture and grain rules, without FEA, reproduce published timber-bilayer curvature? Within 1.7–4.3%.</p><div class="tags"><span>predictive modelling &amp; inverse design</span><span>material behaviour &amp; experimentation</span></div></div></a><a class="card" href="#cure" data-tags="robotics"><div class="ph"><img src="assets/img/cure-1.jpg" alt="" loading="lazy"><video class="card-vid" src="assets/media/cure-final.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="card-body"><span class="meta">ITECH 2026 · KUKA + UR</span><h3>C.U.R.E.</h3><p>Two robots with sensor-triggered handover and resin bonding, and what broke on real hardware: sensor noise, coordinate alignment, synchronisation.</p><div class="tags"><span>robotic systems &amp; physical implementation</span></div></div></a><a class="card" href="#growing-vase" data-tags="inverse"><div class="ph"><img src="assets/img/compex-vase.jpg" alt="" loading="lazy" class="fit" style="background:#c5c4c0"><video class="card-vid fit" src="assets/media/vase-sampling.mp4" muted loop playsinline preload="none" aria-hidden="true" style="background:#ffffff"></video></div><div class="card-body"><span class="meta">ITECH 2026 · CompEx</span><h3>Growing Vase</h3><p>Surrogate-assisted multi-objective optimisation, and a penalty function that looked right in simulation but left a flaw in the print.</p><div class="tags"><span>predictive modelling &amp; inverse design</span></div></div></a><a class="card" href="#robotic-knot" data-tags="robotics explore"><div class="ph"><img src="assets/media/net-spool.jpg" alt="" loading="lazy"><video class="card-vid" src="assets/media/net-module.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="card-body"><span class="meta">ITECH studio · distributed robotics</span><h3>Robotic Knots</h3><p>Concept and motor-control prototypes for robotic nodes that let a net change shape after it is built. Studio with Janet Echelman.</p><div class="tags"><span>robotic systems &amp; physical implementation</span><span>exploratory work</span></div></div></a><a class="card" href="#plant" data-tags="robotics explore"><div class="ph"><img src="assets/img/um-cover.jpg" alt="" loading="lazy"><video class="card-vid fit" src="assets/media/um-loop.mp4" muted loop playsinline preload="none" aria-hidden="true" style="background:#ffffff"></video></div><div class="card-body"><span class="meta">ITECH 2026 · CDDF</span><h3>The Self-Pleasuring Plant</h3><p>A physical-computing exercise: touch sensing on leaves, a motor and a state machine. A useless machine by design.</p><div class="tags"><span>robotic systems &amp; physical implementation</span><span>exploratory work</span></div></div></a><a class="card" href="#halite" data-tags="explore"><div class="ph"><img src="assets/img/halite-render.jpg" alt="" loading="lazy"><video class="card-vid fit" src="assets/media/halite-growth.mp4" muted loop playsinline preload="none" aria-hidden="true" style="background:#ffffff"></video></div><div class="card-body"><span class="meta">ITECH 2025/26 · CDDT</span><h3>Halite Hopper Crystals</h3><p>A DLA-based growth system that simulates how hopper crystals self-organise.</p><div class="tags"><span>exploratory work</span></div></div></a></div>
+
+  <h2 class="sec" id="ra">research assistant roles</h2>
+  <p class="fact-src" style="max-width:68ch;margin-top:-4px">The project aims belong to the wider research teams. "My work" lists only what I do in them.</p>
+  <div class="ra-entry" data-tags="material">
+    <h3>ArchiBioFoam <span class="ra-date">Feb 2026 – now</span></h3>
+    <p class="where">ICD / IntCDC Material Programming · Horizon Europe EIC Pathfinder (GA 101161052)</p>
+    <dl class="glance">
+      <dt>project</dt><dd>A Horizon Europe EIC Pathfinder project on bio-based foams.</dd>
+      <dt>my work</dt><dd>Bio-based material preparation, experimental data collection and analysis, and 4D-printing calibration.</dd>
+      <dt>relevance</dt><dd>Day-to-day experimental practice with a bio-based material system, the kind of data a material library (direction 01) would have to hold.</dd>
+    </dl>
+    <div class="tags"><span>material behaviour &amp; experimentation</span></div>
+  </div>
+  <div class="ra-entry" data-tags="robotics">
+    <h3>Large-Scale Construction Robotics Laboratory (LCRL) <span class="ra-date">Jan 2026 – now</span></h3>
+    <p class="where">ICD / IntCDC, University of Stuttgart</p>
+    <dl class="glance">
+      <dt>lab</dt><dd>IntCDC's facility for large-scale robotic fabrication research.</dd>
+      <dt>my work</dt><dd>C# scripting, robotic programming and fabrication, and hardware customisation.</dd>
+      <dt>relevance</dt><dd>Routine work with industrial robots and custom hardware, the instrument side of the supporting methodology.</dd>
+    </dl>
+    <div class="tags"><span>robotic systems &amp; physical implementation</span></div>
+  </div>
+
   <h2 class="sec">earlier design work</h2>
-  <div class="lead"><p>Earlier architectural and fabrication work from UPenn (2022–2023) and workshops in timber, ceramic 3D printing and earth materials is collected in my <a href="https://estellalyx.myportfolio.com/work" target="_blank" rel="noopener">design portfolio</a>. Two examples:</p></div>
+  <div class="lead"><p>Architecture is where I started. Earlier architectural and fabrication work from UPenn (2022–2023) and workshops in timber, ceramic 3D printing and earth materials is collected in my <a href="https://estellalyx.myportfolio.com/work" target="_blank" rel="noopener">design portfolio</a>. Two examples:</p></div>
   <div class="figs">
     <figure><img src="assets/img/graphic-statics.jpg" alt="Lightweight spatial structure designed with graphic statics" loading="lazy"><figcaption>2D Solution for 3D Problem: structure designed with graphic statics (UPenn, 2022)</figcaption></figure>
     <figure><img src="assets/img/hypostyle.jpg" alt="Aggregated timber-like modules forming a hypostyle space" loading="lazy"><figcaption>Hypostyle: ecocentric architecture in Seville (UPenn, 2023)</figcaption></figure>
@@ -661,14 +837,14 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
 
 <!-- ============ PROJECT DETAILS ============ -->
 <section data-view="gradient-matter" aria-label="Gradient Matter">
-  <a class="back" href="#publications">← publications</a>
+  <a class="back" href="#projects">← all projects</a>
   <h1 class="post-title">Gradient Matter</h1>
   <p class="post-desc">Multi-objective inverse design for 4D-printed hygromorphs through gradient porosity programming</p>
   <figure class="hero-fig" data-pop="assets/img/gm-bracelet.jpg" data-pop-cap="A Gradient Matter panel worn as a bracelet"><img src="assets/img/gradient-matter.jpg" alt="A 4D-printed wood-PLA strip curled into a double spiral after drying"><figcaption>A complex-geometry panel after drying. Hover to see a printed panel worn as a bracelet.</figcaption></figure>
   <dl class="facts">
     <dt>Venue</dt><dd>ACADIA 2026, peer-reviewed full paper (first author)</dd>
     <dt>Authors</dt><dd>Yuxing Liu, Yerong Huang, Achim Menges · ICD and IntCDC, University of Stuttgart</dd>
-    <dt>Methods</dt><dd>Physical experiments, Timoshenko-based synthetic data, surface-fitted forward equations, multi-objective optimisation (RBFMOpt), physical validation</dd>
+    <dt>Methods</dt><dd>Physical experiments, Timoshenko-based synthetic data, surface-fitted forward equations, multi-objective optimisation with RBFMOpt (Opossum, Grasshopper), physical validation</dd>
     <dt>Materials</dt><dd>Laywood meta5 (active layer) and PLA (passive layer), multi-material FDM</dd>
     <dt>Support</dt><dd>EIC project ARCHIBIOFOAM (Horizon Europe, GA 101161052) and DFG EXC 2120/2 (IntCDC)</dd>
   </dl>
@@ -676,11 +852,20 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
     <div class="kpi"><b>18</b><span>porosity-gradient configurations, 3 repeats each</span></div>
     <div class="kpi"><b>2.16°–5.14°</b><span>RMSE of the forward equations</span></div>
     <div class="kpi"><b>0.1°–2.8°</b><span>deviation, P<sub>p</sub> validation at 24 h</span></div>
+    <div class="kpi"><b>&gt; 30°</b><span>deviation of the linear-gradient panel</span></div>
   </div>
+  <dl class="glance">
+    <dt>question</dt><dd>How can a target curved surface be translated into a printable porosity distribution for a hygroscopic wood–PLA bilayer?</dd>
+    <dt>context</dt><dd>Hygromorphs are usually designed forward: print, observe, adjust, print again. Every new target costs new specimens.</dd>
+    <dt>my role</dt><dd>First author. I ran the physical experiments, built the predictive models and the inverse solver, and fabricated and measured the validation panels. Co-authors: Yerong Huang and Achim Menges (ICD).</dd>
+    <dt>result</dt><dd>Forward equations with RMSE 2.16°–5.14°. Validation panels with radial gradients reached their target angles within a few degrees.</dd>
+    <dt>limits</dt><dd>The linear-gradient panel missed its target by more than 30°. The equations hold only for the tested panel size, material pair and drying protocol, and repeatability of the validation has not yet been tested.</dd>
+    <dt>next question</dt><dd>How to reach a reliable model with fewer specimens, and how to tell when a model is being used outside its evidence: <a href="#research">Q1, Q2 and Q4</a>.</dd>
+  </dl>
   <div class="prose">
     <h3>Research question</h3>
     <p><em>How can a target curved surface be translated into a printable porosity distribution for a hygroscopic bilayer?</em></p>
-    <p>Hygromorphic systems are usually designed forward: choose material and print parameters, print, observe the shape, repeat. This work reverses that. You define the target shape, the solver finds the material and printing parameters, and the design intent becomes fabrication logic.</p>
+    <p>Hygromorphic systems are usually designed forward: choose material and print parameters, print, observe the shape, repeat. This work reverses the direction. The designer defines the target shape and the solver proposes the porosity and printing parameters.</p>
     <h3>Material system and design variables</h3>
     <p>Moisture change makes the wood-filament layer swell or shrink while the PLA layer resists. The differential strain becomes curvature. Three variables shape the porosity field:</p>
     <ul>
@@ -698,7 +883,7 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
     <ul>
       <li><strong>Physical experiments.</strong> 18 porosity-gradient configurations, each printed three times, soaked in water for 12 h and measured after 24 h and 72 h of drying. These are the empirical anchor points.</li>
       <li><strong>Physics-supported surrogate.</strong> Timoshenko bilayer theory generates synthetic parameter sweeps around the anchors. Fitted response surfaces give fast, topology-specific forward equations (RMSE 2.16°–5.14°).</li>
-      <li><strong>Inverse solver.</strong> Target surface → panel targets by segmentation → search over G<sub>a</sub> and G<sub>t</sub> with the forward equations → Pareto selection → export of fabrication-ready panel meshes. The objectives (RBFMOpt) minimise angle error, maximise variation between G<sub>a</sub> values and minimise material usage.</li>
+      <li><strong>Inverse solver.</strong> Target surface → panel targets by segmentation → search over G<sub>a</sub> and G<sub>t</sub> with the forward equations → Pareto selection → export of fabrication-ready panel meshes. The main objective minimises the difference between target and predicted angles; depending on the scenario, further objectives keep porosity similar across panels or spread the G<sub>a</sub> values. A final choice from the Pareto set favours lower material use and larger G<sub>a</sub>.</li>
     </ul>
   </div>
   <div class="figs">
@@ -713,7 +898,7 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
       <li>at 24 h: 0.1°–2.8° for P<sub>p</sub> validation (G<sub>t</sub> = 0) and 0.01°–5.6° for G<sub>a</sub> validation (G<sub>t</sub> = 2). The linear gradual mode (G<sub>t</sub> = 1) deviated by 30° or more.</li>
       <li>at 72 h: 1.1°–3.7° (P<sub>p</sub>), 1.2°–2.2° (G<sub>a</sub>), 1.2°–5.7° (G<sub>t</sub>) and 0.6°–6.1° for complex geometry.</li>
     </ul>
-    <p>The linear gradual mode did not fit simple arcs, but it made complex geometries with several bending angles possible.</p>
+    <p>In the G<sub>t</sub> validation, the linear gradual panel was aimed at 89.3°, predicted at 106.1° and measured at 121.9° on average. Radial topologies in the same series stayed close to their targets.</p>
   </div>
   <div class="figs">
     <figure><img class="contain" src="assets/img/gm-physical-validation.jpg" alt="Physical validation panels and plots of target, predicted and measured angles" loading="lazy"><figcaption>Physical validation at 24 h.</figcaption></figure>
@@ -725,13 +910,25 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
     <figure><img src="assets/img/gm-cylinder.jpg" alt="Stacked panels forming a cylinder" loading="lazy"><figcaption>Linear gradual panels forming a cylinder.</figcaption></figure>
   </div>
   <div class="prose">
+    <h3>Why the linear gradient failed: observation and hypotheses</h3>
+    <ul>
+      <li><strong>Observed.</strong> Linear gradual panels bend with non-uniform curvature rather than as a single arc. Their forward model had to capture two independently varying porosities with a non-monotonic interaction, which we fitted with a quadratic polynomial instead of the simpler power forms used for radial topologies.</li>
+      <li><strong>Hypothesis, not yet tested.</strong> A single bending angle may be the wrong descriptor for a variable-curvature panel, so the target and the measurement do not describe the same thing. The polynomial may also extrapolate poorly where few experimental anchors exist.</li>
+    </ul>
+    <p>The same topology was useful for the complex-geometry panels, where several bending angles are wanted at once.</p>
     <h3>What remains open</h3>
-    <p>The next step is two-dimensional, double-curvature surfaces, where porosity gradients work in several directions, plus a second, physics-based model (for example agent-based) for more flexibility. The workflow is being packaged as the <a href="#tool">DeformMatter</a> Grasshopper plug-in.</p>
+    <ul>
+      <li>Repeatability of the validation panels, and panel sizes, aspect ratios and multi-panel assemblies beyond those tested.</li>
+      <li>Fewer specimens: choosing the next experiment by expected information (active learning) instead of a fixed grid.</li>
+      <li>Models that report their uncertainty (for example Gaussian-process regression), so the solver can tell when it is extrapolating.</li>
+      <li>Other material systems, to see which parts of the workflow survive a change of material.</li>
+    </ul>
+    <p>The workflow is being packaged as the <a href="#tool">DeformMatter</a> Grasshopper plug-in (in progress).</p>
   </div>
 </section>
 
 <section data-view="porosity-bilayers" aria-label="Porosity-programmed bilayers">
-  <a class="back" href="#publications">← publications</a>
+  <a class="back" href="#projects">← all projects</a>
   <h1 class="post-title">Porosity-Programmed Hygromorphic Bilayers</h1>
   <p class="post-desc">From qualitative experiments to a calibrated simulation framework for self-folding 4D-printed structures</p>
   <figure class="hero-fig"><video data-auto src="assets/media/bilayer-bending.mp4" poster="assets/media/bilayer-bending.jpg" muted loop playsinline preload="none" aria-label="Time-lapse of three printed bilayer strips bending as they dry, next to a hygrometer"></video><figcaption>Time-lapse: three printed bilayer strips bend as they dry.</figcaption></figure>
@@ -739,6 +936,13 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
     <dt>Context</dt><dd>MPhil/PhD research, the Bartlett, UCL (2024–25), with Prof. Marjan Colletti and Dr. Kostas Grigoriadis</dd>
     <dt>Papers</dt><dd>CAADRIA 2025 (with Hangchuan Wei) · CDRF 2025 (with Xuanyu Lu)</dd>
     <dt>Methods</dt><dd>Wood-filament / PLA bilayer printing, humidity actuation, Timoshenko sandwich-beam theory, Grasshopper dynamic simulation, regression modelling</dd>
+  </dl>
+  <dl class="glance">
+    <dt>question</dt><dd>How does macroscale porosity in each layer of a 4D-printed wood–PLA bilayer affect its humidity-driven bending, and can that bending be predicted?</dd>
+    <dt>my role</dt><dd>First author of both papers, as part of my doctoral research at the Bartlett.</dd>
+    <dt>result</dt><dd>Active-layer porosity mainly affects response speed; passive-layer porosity mainly affects deformation magnitude. A Timoshenko-based simulation framework predicted the bending of a façade-panel prototype.</dd>
+    <dt>limits</dt><dd>One material pair and qualitative envelope prototypes; the framework was calibrated and validated within that system.</dd>
+    <dt>next question</dt><dd>Could the forward model be inverted reliably for several panels at once? This led to <a href="#gradient-matter">Gradient Matter</a>.</dd>
   </dl>
   <div class="prose">
     <h3>Stage 1: what porosity does (CAADRIA 2025)</h3>
@@ -769,18 +973,26 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
     <dt>Context</dt><dd>ITECH · Computational Design and Digital Fabrication 2026, University of Stuttgart</dd>
     <dt>Team</dt><dd>Yunseo Chang, Tuğçe Naz Demir, Yuxing Liu, Julia Richard</dd>
     <dt>Robots</dt><dd>UR10 with gripper (reach 1,300 mm, payload 10 kg, ±0.1 mm) · KUKA KR 30 HA with extruder (reach 2,033 mm, payload 30 kg, ±0.05 mm)</dd>
-    <dt>Tools</dt><dd>KRL, URScript, Grasshopper (SuperSerial, KRC Write, TCP client), Arduino, piezo and ToF sensors, UV-curable resin</dd>
+    <dt>Tools</dt><dd>KRL, URScript, Grasshopper and C# (SuperSerial, KRC Write, TCP client), Arduino, piezo and ToF sensors, UV-curable resin</dd>
+  </dl>
+  <dl class="glance">
+    <dt>question</dt><dd>Can two collaborating robots carry out a repeatable picking, placing and bonding sequence without a human operator in the joining phase?</dd>
+    <dt>team result</dt><dd>A team of four designed and built a two-robot cell: a UR10 with a contact-sensing gripper places aluminium tubes, and a KUKA KR 30 HA with a resin extruder and UV pen bonds them at two points per tube.</dd>
+    <dt>my role</dt><dd>Robotic path generation and visualisation, robot code generation in Grasshopper and C#, communication between Grasshopper, the robot programs and the Arduino sensor interfaces, and physical testing and troubleshooting.</dd>
+    <dt>result</dt><dd>The full sequence ran in lab tests: the piezo sensor stopped the UR at contact and triggered the KUKA, which extruded at the sensed distance and cured each joint.</dd>
+    <dt>limits</dt><dd>A lab prototype, not a robust autonomous system. Sensor noise, coordinate mismatches between simulation and the KUKA controller, and cross-platform synchronisation all needed manual work. No quantitative strength or repeatability tests were made.</dd>
+    <dt>next question</dt><dd>Detecting a deviation is easier than knowing whether it comes from the material, the model or the process: <a href="#research">Q3</a>.</dd>
   </dl>
   <div class="prose">
     <h3>Research question</h3>
-    <p><em>Can multi-robot collaboration provide a repeatable, operator-free fabrication method for precise, clean, high-strength metal bonding in construction?</em></p>
-    <p>Welding and bonding by hand expose workers to toxic fumes, vary widely in quality and are checked only afterwards. An autonomous cell can work in isolation, with millimetre precision and real-time tracking. We used UV-curable resin as a stand-in for welding. It also brings joint flexibility, surface continuity, lower weight and faster assembly.</p>
+    <p><em>Can multi-robot collaboration provide a repeatable, operator-free method for precise, high-strength metal bonding?</em></p>
+    <p>Manual metal joining in construction varies in quality and exposes workers to fumes, and research on multi-robot fabrication still tends to rely on a human for the joining step. We used UV-curable resin as an accessible stand-in for welding.</p>
   </div>
   <div class="prose">
     <h3>Gripper on the UR</h3>
     <p>A Dynamixel MX64 servo drives a rack-and-pinion mechanism for symmetric jaws. A piezo sensor listens for the vibration peak when the tube touches the structure. The UR then stops and the Grasshopper host triggers the KUKA program. Gripper states: IDLE, GRABBED, LISTEN.</p>
     <h3>Resin extruder on the KUKA</h3>
-    <p>A NEMA17 stepper drives a resin syringe through a flexible coupling, with a UV pen and a ToF distance sensor (I²C). When the tube sits at 40 ± 2 mm, the motor turns 10° (6 steps, about 5 drops in 0.2 s), and the UV LED cures the joint for 1 minute before the loop repeats.</p>
+    <p>A NEMA17 stepper drives a resin syringe through a flexible coupling, with a UV pen and a ToF distance sensor (I²C). Dosing was calibrated through rotation tests. When the sensor reads the tube within 40 mm, a 10-second deposition window starts, followed by 30 seconds of UV curing. The nozzle tip is taped to stop resin curing inside it.</p>
   </div>
   <div class="figs two">
     <figure><img class="contain" src="assets/img/cure-gripper-render.jpg" alt="Exploded render of the gripper end-effector" loading="lazy"><figcaption>Gripper model: piezo sensor, rack and pinion, Dynamixel servo, jaws.</figcaption></figure>
@@ -800,11 +1012,13 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
   </div>
   <div class="prose">
     <h3>Communication and path planning</h3>
-    <p>One Grasshopper instance reads both microcontrollers through SuperSerial, turns sensor values into booleans and writes two KRL variables: SRC_TRIGGER from the piezo sensor and EXTRUSION_TRIGGER from the ToF sensor. The UR runs moveL / halt / wait over a TCP client, and the KUKA runs LIN / wait in its .src program.</p>
-    <h3>Challenges and outlook</h3>
+    <p>Path planning and communication run in one Grasshopper instance. A C# script visualises the UR trajectory and generates its moveL / halt / wait code; the KUKA path targets two bonding points per tube in a KRL .src program. Two TCP/IP clients over Ethernet talk to the robot controllers, and the end-effector microcontrollers stream sensor values to the host through SuperSerial. Two KRL variables link the robots: SRC_TRIGGER from the piezo sensor and EXTRUSION_TRIGGER from the ToF sensor.</p>
+    <h3>What went wrong, and what it taught me</h3>
     <ul>
-      <li>Sensor values were hard to keep consistent, and simulated plane orientations did not always match the KUKA.</li>
-      <li>Next: update joint positions live to absorb tolerances, and move communication to an MQTT or ROS broker for low-latency multi-robot sync.</li>
+      <li><strong>Sensing.</strong> Electronic noise gave unstable readings and false triggers. Software filtering, a wider distance window and pausing the ToF stream during extrusion fixed it for the demonstration.</li>
+      <li><strong>Coordinates.</strong> Plane orientations from the simulation did not match the physical KUKA controller and had to be recalibrated by hand on site.</li>
+      <li><strong>Synchronisation.</strong> Running two robots and two microcontrollers from a single Grasshopper script was the hardest part of the integration.</li>
+      <li><strong>Next.</strong> Live updates of joint positions to absorb tolerances, and a message broker (MQTT or ROS) instead of one script for multi-robot coordination.</li>
     </ul>
   </div>
 </section>
@@ -817,7 +1031,7 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
   <dl class="facts">
     <dt>Context</dt><dd>ITECH first-year studio, University of Stuttgart: designing and fabricating a net with Janet Echelman</dd>
     <dt>Group</dt><dd>Distributed robotics</dd>
-    <dt>Status</dt><dd>Concept and motor-control prototypes</dd>
+    <dt>Status</dt><dd>Concept and motor-control prototypes; no full net was built</dd>
   </dl>
   <div class="prose">
     <p>A knotted net has a fixed shape once it is tied. In the distributed robotics group we tested an idea: replace a knot with a robot. Each robotic node can pull in or let out rope, so the net's shape can change after it is built.</p>
@@ -835,6 +1049,7 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
   <dl class="facts">
     <dt>Context</dt><dd>ITECH · Computational Design and Digital Fabrication, useless machine assignment, University of Stuttgart, 2026</dd>
     <dt>Team</dt><dd>Julia Richard, Nicole Agnese D'Apolito, Yuxing Liu</dd>
+    <dt>My role</dt><dd>Concept, and development and testing of the Arduino sensing code</dd>
     <dt>Hardware</dt><dd>Arduino UNO, leaf electrodes with amplifier modules, servo motor (later a continuous FS5109R), LCD1602 display</dd>
     <dt>Build guide</dt><dd><a href="https://www.instructables.com/The-Self-Pleasuring-Plant" target="_blank" rel="noopener">The Self-Pleasuring Plant on Instructables</a> (7 steps)</dd>
   </dl>
@@ -890,6 +1105,13 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
     <div class="kpi"><b>9,000</b><span>voxel agents across two configurations</span></div>
     <div class="kpi"><b>1.7%–4.3%</b><span>curvature deviation from the published experiments</span></div>
   </div>
+  <dl class="glance">
+    <dt>question</dt><dd>Can local rules for moisture, grain direction and stress, without finite-element analysis, reproduce the curvature of self-shaping timber bilayers?</dd>
+    <dt>my role</dt><dd>Two-person project with Tuğçe Naz Demir. I developed the Python code and conceptualised how mesoscale force transfer during deformation is expressed in the model.</dd>
+    <dt>result</dt><dd>Curvature within 1.7%–4.3% of the published experiments for two beech and two spruce configurations.</dd>
+    <dt>limits</dt><dd>Compared against one published study, not our own experiments; sensitivity tested one parameter at a time.</dd>
+    <dt>next question</dt><dd>How evolving material states could be coupled with calibrated physics-based models in inverse design: <a href="#research">Q2</a>.</dd>
+  </dl>
   <div class="prose">
     <h3>Question</h3>
     <p>How can moisture transport, grain direction, layer identity and local stress rules produce a deforming bilayer? The reference work used a top-down process (FEA in ABAQUS plus the Timoshenko equation). We built a bottom-up, emergent one in which local material behaviour produces global form, at a lighter computing cost than FEA.</p>
@@ -953,6 +1175,13 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
     <div class="kpi"><b>R² 0.996</b><span>Extra Trees surrogate for the water centre of gravity</span></div>
     <div class="kpi"><b>−13%</b><span>optimisation runtime</span></div>
   </div>
+  <dl class="glance">
+    <dt>question</dt><dd>How can a printable, functional vase be found for a given bouquet, and where do surrogate models and different optimisers help?</dd>
+    <dt>my role</dt><dd>Team project with Fabian Opitz and Yunseo Chang. I developed the Grasshopper code in Rhino, framed the optimisation question and its parameters, and fabricated the final prototype as validation.</dd>
+    <dt>result</dt><dd>An Extra Trees surrogate for the water height (R² ≈ 0.99) cut a 100-sample benchmark by about 13%; RBFMOpt gave the best Pareto front of the three multi-objective optimisers tested.</dd>
+    <dt>limits</dt><dd>The surrogate could not predict the horizontal water centre of gravity, and a penalty function that looked right in simulation produced a print flaw on the rim.</dd>
+    <dt>next question</dt><dd>Choosing surrogate complexity and objectives is part of the scientific problem, not a setting: relevant to direction 02.</dd>
+  </dl>
   <div class="prose">
     <h3>Research question</h3>
     <p><em>How can we generate a printable and functional vase geometry that a given type of bouquet, with a given number of flowers, can fit into?</em></p>
@@ -1023,6 +1252,7 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
   <dl class="facts">
     <dt>Context</dt><dd>ITECH · Computational Design Techniques and Design Thinking (ICD, Prof. Achim Menges), WS 2025/26</dd>
     <dt>Team</dt><dd>Phoebe Milda Kleinau, Tuğçe Naz Demir, Yuxing Liu</dd>
+    <dt>My role</dt><dd>Development of the code logic in Python</dd>
     <dt>Methods</dt><dd>Diffusion-limited aggregation (DLA), biased random walk, procedural hopper geometry, Python 3 in Grasshopper</dd>
   </dl>
   <div class="prose">
@@ -1100,8 +1330,8 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
 <!-- ============ TEACHING ============ -->
 <!-- ============ TOOL ============ -->
 <section data-view="tool" aria-label="Tool">
-  <h1 class="post-title">tool</h1>
-  <p class="post-desc">Software that packages my research workflows so others can use them. Click an icon to read its documentation.</p>
+  <h1 class="post-title">tools</h1>
+  <p class="post-desc">Research software from my experiments: one for design and fabrication, one for measurement. Each states what is implemented and what is not yet verified. Click an icon to read its documentation.</p>
   <div class="tool">
     <button class="tool-icon" type="button" id="dmOpen" aria-haspopup="dialog" aria-controls="dmDocs" title="Open DeformMatter documentation">
       <img src="assets/tool/deformmatter-icon.png" alt="DeformMatter icon: a pine cone, closed on one side and open on the other">
@@ -1110,6 +1340,11 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
       <h2>DeformMatter <span class="wip">work in progress</span></h2>
       <p>A Grasshopper plug-in for designing moisture-responsive wood–PLA bilayer panels. It covers the whole chain: panelise a target surface, predict bending from porosity, solve for each panel's porosity, and generate print paths and G-code. It brings the workflow from <a href="#gradient-matter">Gradient Matter</a> into Grasshopper.</p>
       <p class="tool-meta">Version 0.2 · 16 components in 4 sections · Rhino 8 / Grasshopper, .NET 7 (Windows)</p>
+      <table class="status-table">
+        <tr><th><span class="st st-done">implemented</span></th><td>All 16 components in code; built-in forward equations from the Gradient Matter experiments; import of new measurements and refitting of the bilayer model and surrogate.</td></tr>
+        <tr><th><span class="st st-wip">not yet verified</span></th><td>Geometry, viewport behaviour, slicing and G-code motion inside Rhino; printing from the plug-in's own output.</td></tr>
+        <tr><th><span class="st st-prop">planned</span></th><td>Models beyond the tested reference panel, other material systems through the material library, and uncertainty estimates for predictions.</td></tr>
+      </table>
       <div class="links"><button class="btn" type="button" id="dmOpen2" aria-controls="dmDocs">documentation</button></div>
     </div>
   </div>
@@ -1119,7 +1354,7 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
     </button>
     <div class="tool-body">
       <h2>SMP Curvature Tool <span class="wip">python</span></h2>
-      <p>A computer-vision workflow that measures how far 3D-printed shape-memory polymer (SMP) samples curl. It pairs before and after photos, reads each sample's tag, calibrates from the ruler in the picture and fits a circle to the deformed strip to report curvature in mm⁻¹.</p>
+      <p>A computer-vision workflow that measures how far 3D-printed shape-memory polymer (SMP) samples curl. It pairs before and after photos, reads each sample's tag, calibrates from the ruler in the picture and fits a circle to the deformed strip to report curvature in mm⁻¹. It replaces repetitive manual measurement with a documented, checkable procedure. It has not yet been compared systematically with manual measurement, so I make no claim about its accuracy or the time it saves.</p>
       <p class="tool-meta">Python · NumPy, SciPy, Pillow, Matplotlib, RapidOCR · desktop batch app (Tkinter) and command line · ITECH Material Programming</p>
       <div class="links"><button class="btn" type="button" id="smpOpen2" aria-controls="smpDocs">documentation</button></div>
     </div>
@@ -1131,6 +1366,8 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
     <button class="btn docs-close" type="button" id="dmClose">close ✕</button>
     <div class="docs-head"><img src="assets/tool/deformmatter-icon.png" alt=""><div><h2 id="dmTitle">DeformMatter</h2><p class="post-desc" style="margin:0">Grasshopper plug-in · documentation · work in progress</p></div></div>
 
+    <h3>Why it exists</h3>
+    <p>Gradient Matter worked as a set of Grasshopper definitions and scripts that only I could run. DeformMatter is an attempt to make the chain from experimental data to calibrated model, inverse design and fabrication files reusable, and to give new measurements a defined place to enter.</p>
     <h3>What it does</h3>
     <p>A wood–PLA bilayer bends as the wood layer changes moisture. How far it bends depends on the porosity printed into it. DeformMatter works backwards from a target shape. It splits a surface into panels, finds the passive-layer porosity and gradient amplifier that give each panel its target bending angle, and prepares the multi-material print.</p>
 
@@ -1190,7 +1427,9 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
     <figure class="hero-fig"><img src="assets/img/smp-overlay-pair.jpg" alt="Tool output: the flat strip and the curled strip outlined, with the ruler and the G1_S3 tag visible in both photos" loading="lazy" style="object-fit:contain;max-height:none;background:#fff"><figcaption>Tool output for sample G1_S3: the detected strip before (left) and after deformation (right), with the ruler and the sample tag in both photos.</figcaption></figure>
 
     <h3>What it does</h3>
-    <p>Shape-memory polymer strips are printed flat, programmed and then recover a curved shape. Measuring the curvature of dozens of samples by hand is slow and inconsistent. This tool reads the photos, finds each strip and reports its radius and curvature in millimetres, with an overlay so every result can be checked.</p>
+    <p>Shape-memory polymer strips are printed flat, programmed and then recover a curved shape. Experiments need the curvature of dozens of samples, and measuring each one by hand is slow and hard to keep consistent between people and sessions. This tool reads the photos, finds each strip and reports its radius and curvature in millimetres, with an overlay so every result can be checked.</p>
+    <h3>Status</h3>
+    <p>Each sample's circle-fit error (RMSE) is reported, and every result comes with an overlay for visual checking. The tool has not yet been validated against manual measurements, so it reports measurements, not a verified accuracy.</p>
 
 
 
@@ -1288,13 +1527,18 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
       authors: ["Yuxing Liu"], venue: "City House 27: 125–128 (ISSN 1006-6659)", status: "journal article",
       abs: "Ageing-oriented adaptation of outdoor environments in older resettlement communities in China; outcome of the provincial student research grant “Livable Community for the Elderly”." }
   ];
+  var TAGS = { material: "material behaviour & experimentation", inverse: "predictive modelling & inverse design", knowledge: "material knowledge & infrastructure", robotics: "robotic systems & physical implementation", explore: "exploratory work" };
   var projects = [
-    { id: "cure", tags: ["robotics"], img: "assets/img/cure-1.jpg", vid: "assets/media/cure-final.mp4", meta: "ITECH 2026 · KUKA + UR", title: "C.U.R.E.", desc: "Two-robot cell with custom gripper and UV-resin extruder for operator-free bonding of metal tubes." },
-    { id: "robotic-knot", tags: ["robotics"], img: "assets/media/net-spool.jpg", vid: "assets/media/net-module.mp4", meta: "ITECH studio · distributed robotics", title: "Robotic Knots", desc: "Robots replace the knots of a net and pull or release rope to change its shape. Developed in the studio with Janet Echelman." },
-    { id: "plant", tags: ["robotics"], img: "assets/img/um-cover.jpg", vid: "assets/media/um-loop.mp4", vidFit: "#ffffff", meta: "ITECH 2026 · CDDF", title: "The Self-Pleasuring Plant", desc: "A useless machine: touch the plant and it reaches for itself with a motor, then tells you it is satisfied." },
-    { id: "material-in-formation", tags: ["material", "sim"], img: "assets/media/abxm-twisting-top.jpg", vid: "assets/media/abxm-twisting-top.mp4", fit: "#ffffff", meta: "ITECH 2026 · ABxM", title: "Material In-Formation", desc: "Agent-based model that predicts curvature in self-shaping cross-laminated timber from local moisture and grain." },
-    { id: "growing-vase", tags: ["ml"], img: "assets/img/compex-vase.jpg", fit: "#c5c4c0", vid: "assets/media/vase-sampling.mp4", vidFit: "#ffffff", meta: "ITECH 2026 · CompEx", title: "Growing Vase", desc: "A printable vase that fits its bouquet and does not tip, found with surrogate-assisted multi-objective optimisation." },
-    { id: "halite", tags: ["sim"], img: "assets/img/halite-render.jpg", vid: "assets/media/halite-growth.mp4", vidFit: "#ffffff", meta: "ITECH 2025/26 · CDDT", title: "Halite Hopper Crystals", desc: "A DLA-based growth system that simulates how hopper crystals self-organise." }
+    { id: "gradient-matter", tags: ["material", "inverse"], img: "assets/img/gradient-matter.jpg", vid: "assets/media/pub-gm.mp4", meta: "ACADIA 2026 · first author", title: "Gradient Matter", desc: "Can a target shape be turned into a printable porosity layout? Inverse design from 54 specimens, and the gradient type the model could not predict." },
+    { id: "porosity-bilayers", tags: ["material", "inverse"], img: "assets/img/caadria-envelope.jpg", vid: "assets/media/bilayer-bending.mp4", meta: "UCL 2024–25 · CAADRIA, CDRF 2025", title: "Porosity-Programmed Bilayers", desc: "What does porosity in each layer of a printed bilayer control? Experiments first, then a Timoshenko-based simulation framework." },
+    { id: "tool", key: "deformmatter", tags: ["inverse", "knowledge"], img: "assets/tool/deformmatter-icon.png", fit: "#ffffff", meta: "research software · in progress", title: "DeformMatter", desc: "Grasshopper plug-in that packages the Gradient Matter workflow, from measured data to G-code. Not yet verified end to end." },
+    { id: "tool", key: "smp", tags: ["material", "knowledge"], img: "assets/tool/smp-icon.jpg", meta: "Python tool · ITECH Material Programming", title: "SMP Curvature Tool", desc: "Measures the curvature of shape-memory polymer specimens from paired photos, with an overlay for every result." },
+    { id: "material-in-formation", tags: ["inverse", "material"], img: "assets/media/abxm-twisting-top.jpg", vid: "assets/media/abxm-twisting-top.mp4", fit: "#ffffff", meta: "ITECH 2026 · ABxM", title: "Material In-Formation", desc: "Can local moisture and grain rules, without FEA, reproduce published timber-bilayer curvature? Within 1.7–4.3%." },
+    { id: "cure", tags: ["robotics"], img: "assets/img/cure-1.jpg", vid: "assets/media/cure-final.mp4", meta: "ITECH 2026 · KUKA + UR", title: "C.U.R.E.", desc: "Two robots with sensor-triggered handover and resin bonding, and what broke on real hardware: sensor noise, coordinate alignment, synchronisation." },
+    { id: "growing-vase", tags: ["inverse"], img: "assets/img/compex-vase.jpg", fit: "#c5c4c0", vid: "assets/media/vase-sampling.mp4", vidFit: "#ffffff", meta: "ITECH 2026 · CompEx", title: "Growing Vase", desc: "Surrogate-assisted multi-objective optimisation, and a penalty function that looked right in simulation but left a flaw in the print." },
+    { id: "robotic-knot", tags: ["robotics", "explore"], img: "assets/media/net-spool.jpg", vid: "assets/media/net-module.mp4", meta: "ITECH studio · distributed robotics", title: "Robotic Knots", desc: "Concept and motor-control prototypes for robotic nodes that let a net change shape after it is built. Studio with Janet Echelman." },
+    { id: "plant", tags: ["robotics", "explore"], img: "assets/img/um-cover.jpg", vid: "assets/media/um-loop.mp4", vidFit: "#ffffff", meta: "ITECH 2026 · CDDF", title: "The Self-Pleasuring Plant", desc: "A physical-computing exercise: touch sensing on leaves, a motor and a state machine. A useless machine by design." },
+    { id: "halite", tags: ["explore"], img: "assets/img/halite-render.jpg", vid: "assets/media/halite-growth.mp4", vidFit: "#ffffff", meta: "ITECH 2025/26 · CDDT", title: "Halite Hopper Crystals", desc: "A DLA-based growth system that simulates how hopper crystals self-organise." }
   ];
 
   /* ---------- helpers ---------- */
@@ -1337,7 +1581,7 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
     var fit = p.fit ? ' class="fit" style="background:' + p.fit + '"' : "";
     return '<a class="card" href="#' + p.id + '" data-tags="' + p.tags.join(" ") + '"' + (p.pop ? ' data-pop="' + p.pop + '"' + (p.popCap ? ' data-pop-cap="' + esc(p.popCap) + '"' : "") : "") + '><div class="ph"><img src="' + p.img + '" alt="" loading="lazy"' + fit + '>' +
       (p.vid ? '<video class="card-vid' + (p.fit || p.vidFit ? ' fit' : '') + '" src="' + p.vid + '" muted loop playsinline preload="none" aria-hidden="true"' + (p.fit || p.vidFit ? ' style="background:' + (p.vidFit || p.fit) + '"' : '') + '></video>' : "") + "</div>" +
-      '<div class="card-body"><span class="meta">' + esc(p.meta) + "</span><h3>" + esc(p.title) + "</h3><p>" + esc(p.desc) + "</p></div></a>";
+      '<div class="card-body"><span class="meta">' + esc(p.meta) + "</span><h3>" + esc(p.title) + "</h3><p>" + esc(p.desc) + '</p><div class="tags">' + p.tags.map(function (t) { return "<span>" + esc(TAGS[t]) + "</span>"; }).join("") + "</div></div></a>";
   }).join("");
 
   /* abs / bib toggles */
@@ -1358,7 +1602,7 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
     c.addEventListener("click", function () {
       var f = c.getAttribute("data-filter");
       chips.forEach(function (o) { o.setAttribute("aria-pressed", String(o === c)); });
-      document.querySelectorAll("#projectGrid .card").forEach(function (card) {
+      document.querySelectorAll("#projectGrid .card, .ra-entry").forEach(function (card) {
         card.hidden = f !== "all" && card.getAttribute("data-tags").split(" ").indexOf(f) < 0;
       });
     });
@@ -1367,7 +1611,7 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
   /* ---------- views (hash routing) ---------- */
   var views = {};
   document.querySelectorAll("[data-view]").forEach(function (v) { views[v.getAttribute("data-view")] = v; });
-  var navFor = { "gradient-matter": "publications", "porosity-bilayers": "publications", cure: "projects", "robotic-knot": "projects", plant: "projects", "material-in-formation": "projects", "growing-vase": "projects", halite: "projects" };
+  var navFor = { "gradient-matter": "projects", "porosity-bilayers": "projects", cure: "projects", "robotic-knot": "projects", plant: "projects", "material-in-formation": "projects", "growing-vase": "projects", halite: "projects" };
   function show(fromHash) {
     var h = (location.hash || "").slice(1);
     var target = views[h] ? h : null;
@@ -1639,18 +1883,18 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
     var log = document.getElementById("askLog"), form = document.getElementById("askForm"), input = document.getElementById("askIn");
     var A = [
       { k: ["help", "commands", "?"], a: "Ask in your own words or type a topic:\n  research · publications · projects · robots · 4d printing · deformmatter · teaching · education · phd · cv · contact · clear" },
-      { k: ["who", "about", "yourself", "yuxing", "estella", "hello", "hi"], a: "I'm Yuxing (Estella) Liu, an M.Sc. ITECH student at the University of Stuttgart and a research assistant at ICD / IntCDC. I work on material programming: making materials change shape in designed ways, and building the computational and robotic tools for it." },
-      { k: ["research", "interest", "focus", "direction", "closed", "loop", "ai", "machine learning", "ml"], a: "My direction is closed-loop material–structure–process co-optimisation: an evolving material library, uncertainty-aware inverse design and sensor-guided fabrication, linked by failure-informed feedback and validated from specimens to components. → <a href=\"#research\">research direction</a>" },
+      { k: ["who", "about", "yourself", "yuxing", "estella", "hello", "hi"], a: "I'm Yuxing (Estella) Liu, an M.Sc. ITECH student at the University of Stuttgart and a research assistant at ICD / IntCDC. I study how experimental knowledge of materials can inform the design and physical realisation of functional systems: programmable materials, physical experiments, predictive models, inverse design and robotic fabrication." },
+      { k: ["research", "interest", "focus", "direction", "closed", "loop", "ai", "machine learning", "ml"], a: "Central question: how can intelligent systems learn about physical materials through experiments, and use that knowledge to design and realise physical functions? Two directions: AI-assisted material experimentation (an evolving material library) and material-informed inverse design. Robotics, sensing and fabrication support both. → <a href=\"#research\">research direction</a>" },
       { k: ["publication", "paper", "acadia", "cdrf", "caadria", "iass"], a: "Six papers, including Gradient Matter (ACADIA 2026, first author), CDRF 2025 and CAADRIA 2025 on porosity-programmed bilayers, plus co-authored ACADIA 2025 and IASS 2026 papers. → <a href=\"#publications\">publications</a>" },
       { k: ["4d", "porosity", "hygro", "bilayer", "wood", "pla", "humidity", "gradient"], a: "My main line of work: 4D-printed wood–PLA bilayers that bend as they dry. Gradient porosity sets how they bend, and an inverse-design pipeline turns a target shape into a print. → <a href=\"#gradient-matter\">Gradient Matter</a> · <a href=\"#porosity-bilayers\">bilayers</a>" },
-      { k: ["robot", "kuka", "ur5", "ur", "fabrication", "net", "knot", "echelman"], a: "Robots: C.U.R.E. pairs a KUKA KR 30 HA and a UR10 for operator-free resin bonding, and Robotic Knots replaces net knots with motorised nodes. → <a href=\"#cure\">C.U.R.E.</a> · <a href=\"#robotic-knot\">Robotic Knots</a>" },
+      { k: ["robot", "kuka", "ur5", "ur", "fabrication", "net", "knot", "echelman"], a: "Robots: C.U.R.E. is a two-robot lab prototype (KUKA KR 30 HA and UR10) with contact and distance sensing for tube placement and resin bonding. I also work in IntCDC's Large-Scale Construction Robotics Laboratory. → <a href=\"#cure\">C.U.R.E.</a> · <a href=\"#ra\">LCRL</a>" },
       { k: ["deformmatter", "plugin", "plug-in", "grasshopper", "tool", "software"], a: "Two tools: DeformMatter, my work-in-progress Grasshopper plug-in (16 components, from a target surface to porosity-programmed panels, print paths and G-code), and the SMP Curvature Tool, a Python computer-vision workflow that measures the curvature of shape-memory polymer samples from photos. → <a href=\"#tool\">tool</a>" },
-      { k: ["project"], a: "Projects: C.U.R.E., Robotic Knots, The Self-Pleasuring Plant, Material In-Formation, Growing Vase and Halite Hopper Crystals. My research papers (Gradient Matter, CDRF and CAADRIA) are under <a href=\"#publications\">publications</a>. → <a href=\"#projects\">projects</a>" },
+      { k: ["project"], a: "Projects are grouped by research question: material behaviour and experimentation, predictive modelling and inverse design, material knowledge and infrastructure, and robotic systems. Start with Gradient Matter. → <a href=\"#projects\">projects</a>" },
       { k: ["abm", "agent", "timber", "simulation", "crystal", "halite"], a: "Simulation work: an agent-based model of self-shaping timber (Material In-Formation) and a growth system for halite hopper crystals. → <a href=\"#material-in-formation\">Material In-Formation</a> · <a href=\"#halite\">Halite</a>" },
       { k: ["optimi", "surrogate", "vase", "nsga", "bayesian"], a: "Growing Vase compares RBFOpt, NSGA-II, HypE and RBFMOpt, with an ExtraTrees surrogate that cut runtime by about 13%. → <a href=\"#growing-vase\">Growing Vase</a>" },
       { k: ["teach", "workshop", "lecture", "digitalfutures"], a: "I was a teaching assistant for the in-person workshop ReForm: Exploring 4D Printing in Architecture at DigitalFUTURES 2026, and gave a Houdini guest lecture at the Bartlett, UCL. → <a href=\"#teaching\">teaching</a>" },
       { k: ["education", "study", "degree", "school", "upenn", "ucl", "bartlett", "stuttgart", "itech"], a: "ITECH, University of Stuttgart (2025–) · MPhil/PhD, the Bartlett, UCL (2024–25) · MSD-AAD, UPenn (2022–23) · B.Arch, Suzhou University of Science and Technology (ranked 1st). → <a href=\"#cv\">cv</a>" },
-      { k: ["space", "mars", "moon", "lunar", "earth", "extreme"], a: "My long-term horizon is building beyond Earth: local materials, extreme conditions and no operators on site make it the hardest test of a closed material–design–fabrication loop. It is a direction I want to grow into, not work I have done yet. → <a href=\"#beyond-earth\">beyond Earth</a>" },
+      { k: ["space", "mars", "moon", "lunar", "earth", "extreme", "isru", "vision"], a: "My long-term motivation is autonomous, resource-aware manufacturing: systems that can characterise unfamiliar materials and design with them. In-situ resource utilisation is one far-off application among several. It is a vision, not something a single PhD would build. → <a href=\"#beyond-earth\">vision</a>" },
       { k: ["phd", "apply", "application", "2027", "supervisor"], a: "I'm applying to PhD programmes for 2027 in programmable materials, material-informed inverse design, robotics and digital fabrication. My two directions: AI-assisted material experimentation and material-informed inverse design, with robots for testing and physical feedback. → <a href=\"#research\">research direction</a>" },
       { k: ["cv", "resume"], a: "My CV is on the <a href=\"#cv\">cv</a> page, with a <a href=\"assets/CV_Yuxing_Liu.pdf?v=20261127\" target=\"_blank\" rel=\"noopener\">PDF version</a>." },
       { k: ["contact", "email", "mail", "reach", "linkedin", "orcid"], a: "Email: yuxinglupennedu@gmail.com · <a href=\"https://orcid.org/0009-0005-6191-6623\" target=\"_blank\" rel=\"noopener\">ORCID</a> · <a href=\"https://www.linkedin.com/in/yuxing-liu-5334a1260/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>" }
@@ -1795,7 +2039,7 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .8re
   /* ---------- typing brand in the nav ---------- */
   (function () {
     var brand = document.querySelector(".brand-name"), t = document.querySelector(".brand-text");
-    var phrases = [["Yuxing Liu", true, 5500], ["Material Programming", false, 2000], ["4D Printing", false, 2000], ["Robotic Fabrication", false, 2000], ["Computational Design", false, 2000]];
+    var phrases = [["Yuxing Liu", true, 5500], ["Material Programming", false, 2000], ["Physical Experiments", false, 2000], ["Inverse Design", false, 2000], ["Robotic Fabrication", false, 2000]];
     if (reduceMotion) return;
     function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
     (async function loop() {
